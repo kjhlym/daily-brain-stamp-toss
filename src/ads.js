@@ -12,10 +12,12 @@
 const env = (typeof import.meta !== 'undefined' && import.meta.env) || {};
 
 export const AD_GROUP_IDS = {
-  // 토스 콘솔 > 인앱 광고에서 발급받은 그룹 ID (앱 `daily-brain-stamp`)
+  // 토스 콘솔 > 인앱 광고에서 발급받은 그룹 ID (2026-12-14 생성, 앱 `daily-brain-stamp`)
   // .env 의 VITE_* 값이 있으면 그 값이 우선합니다.
-  interstitial: env.VITE_AIT_INTERSTITIAL_AD_GROUP_ID || '',
-  rewarded: env.VITE_AIT_REWARDED_AD_GROUP_ID || '',
+  interstitial:
+    env.VITE_AIT_INTERSTITIAL_AD_GROUP_ID || 'ait.v2.live.3c75a801e47a45fa',
+  rewarded:
+    env.VITE_AIT_REWARDED_AD_GROUP_ID || 'ait.v2.live.ea2b2b4d972f42a3',
 };
 
 /** 광고 노출 정책: 같은 종류의 광고는 이 간격 안에서 다시 띄우지 않습니다. */
