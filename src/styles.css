@@ -1,0 +1,674 @@
+/* 두뇌 스탬프 — 화면 스타일
+   기준 화면: 360px ~ 390px (토스 앱 WebView). 라이트/다크 모드 모두 지원. */
+
+:root {
+  --bg: #faf7f0;
+  --surface: #ffffff;
+  --surface-2: #f2ede2;
+  --line: #e4ddcf;
+  --text: #1f1d1a;
+  --muted: #6f6a60;
+  --stamp: #d63b2f;
+  --stamp-soft: #fdeae8;
+  --primary: #2050c8;
+  --primary-soft: #e9eefc;
+  --ok: #1c7d49;
+  --ok-soft: #e5f4ea;
+  --ad: #8a5600;
+  --ad-bg: #fff3d6;
+  --ad-line: #e5c17a;
+  --shadow: 0 2px 10px rgba(31, 29, 26, 0.06);
+  --radius: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141311;
+    --surface: #1f1e1b;
+    --surface-2: #2a2823;
+    --line: #37342d;
+    --text: #f4f1ea;
+    --muted: #a7a196;
+    --stamp: #f2685c;
+    --stamp-soft: rgba(242, 104, 92, 0.16);
+    --primary: #7aa2ff;
+    --primary-soft: rgba(122, 162, 255, 0.16);
+    --ok: #55c98a;
+    --ok-soft: rgba(85, 201, 138, 0.16);
+    --ad: #f6c465;
+    --ad-bg: rgba(246, 196, 101, 0.14);
+    --ad-line: rgba(246, 196, 101, 0.34);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.34);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic',
+    'Noto Sans KR', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* 한국어는 단어 단위로만 줄바꿈해서 어색한 끊김을 막습니다. */
+h1,
+h2,
+p,
+li,
+button,
+span,
+div {
+  word-break: keep-all;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 18px 16px calc(28px + env(safe-area-inset-bottom));
+}
+
+/* ---------------- 헤더 ---------------- */
+.hero {
+  margin-bottom: 14px;
+}
+
+.hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tagline {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-radius: 999px;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+
+.streak {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--stamp);
+  background: var(--stamp-soft);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.hero-sub {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* ---------------- 카드 ---------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  box-shadow: var(--shadow);
+  margin-bottom: 12px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+
+.card-meta {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------------- 7일 스탬프판 ---------------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.cell {
+  border: 1.5px dashed var(--line);
+  background: var(--surface-2);
+  border-radius: 11px;
+  padding: 6px 0 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cell-weekday {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.1;
+}
+
+.cell-day {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  line-height: 1.1;
+}
+
+.cell-mark {
+  font-size: 14px;
+  line-height: 1.2;
+  height: 15px;
+}
+
+.cell.is-today {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.cell.is-today .cell-weekday,
+.cell.is-today .cell-day {
+  color: var(--primary);
+}
+
+.cell.is-done {
+  border-style: solid;
+  border-color: var(--stamp);
+  background: var(--stamp-soft);
+}
+
+.cell.is-done .cell-weekday,
+.cell.is-done .cell-day {
+  color: var(--stamp);
+}
+
+/* ---------------- 3단계 표시 ---------------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 2px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 800;
+  min-width: 0;
+}
+
+.step-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--line);
+  color: var(--surface);
+  font-size: 10px;
+  flex: none;
+}
+
+.step-name {
+  white-space: nowrap;
+}
+
+.step.is-active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.step.is-active .step-no {
+  background: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.step.is-done {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.step.is-done .step-no {
+  background: var(--ok);
+  color: #fff;
+}
+
+/* ---------------- 문제 영역 ---------------- */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qbox {
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.q-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.q-main {
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  font-size: clamp(26px, 8.5vw, 34px);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  margin: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.q-main.mono {
+  letter-spacing: 0.14em;
+  font-size: clamp(28px, 9vw, 36px);
+}
+
+.q-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.q-sub b {
+  color: var(--text);
+}
+
+/* 숫자 기억 — 사라지기 전 카운트다운 막대 */
+.timer {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transform-origin: left center;
+}
+
+.timer-fill.is-running {
+  animation: drain 3s linear forwards;
+}
+
+@keyframes drain {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------------- 버튼 ---------------- */
+.btn {
+  width: 100%;
+  border: 0;
+  border-radius: 13px;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 800;
+  padding: 15px 12px;
+  min-height: 52px;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--surface-2);
+  line-height: 1.25;
+}
+
+.btn:active {
+  transform: scale(0.99);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13.5px;
+  min-height: 44px;
+  padding: 11px 12px;
+}
+
+.btn-ad {
+  background: var(--ad-bg);
+  border: 1px solid var(--ad-line);
+  color: var(--ad);
+  font-size: 13px;
+  font-weight: 800;
+  min-height: 46px;
+  padding: 11px 10px;
+}
+
+.btn-ad[disabled] {
+  opacity: 0.55;
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-row > .btn {
+  flex: 1;
+}
+
+/* ---------------- 보기 · 숫자판 ---------------- */
+.choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.choice {
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 13px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 900;
+  padding: 16px 6px;
+  min-height: 58px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.choice:active {
+  transform: scale(0.98);
+}
+
+.choice.is-right {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.choice.is-wrong {
+  border-color: var(--stamp);
+  background: var(--stamp-soft);
+  color: var(--stamp);
+}
+
+.choice.is-dim {
+  opacity: 0.32;
+  text-decoration: line-through;
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.pad-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 800;
+  padding: 13px 0;
+  min-height: 50px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.pad-btn:active {
+  transform: scale(0.97);
+}
+
+.pad-btn.sub {
+  font-size: 14px;
+  font-weight: 800;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+/* 입력한 숫자 표시 */
+.typed {
+  font-family: inherit;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.typed .blank {
+  color: var(--line);
+}
+
+/* ---------------- 피드백 ---------------- */
+.feedback {
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  min-height: 19px;
+}
+
+.feedback.ok {
+  color: var(--ok);
+}
+
+.feedback.err {
+  color: var(--stamp);
+}
+
+.feedback.ad {
+  color: var(--ad);
+}
+
+/* ---------------- 결과 ---------------- */
+.result {
+  text-align: center;
+  padding: 6px 2px 0;
+}
+
+.stamp-mark {
+  display: inline-block;
+  border: 3px solid var(--stamp);
+  color: var(--stamp);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 900;
+  padding: 7px 14px;
+  transform: rotate(-3deg);
+  margin-bottom: 10px;
+}
+
+.result-score {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-score small {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.result-age {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.result-extra {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--stamp);
+}
+
+.share-box {
+  margin-top: 10px;
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  white-space: pre-line;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* ---------------- 안내 ---------------- */
+.info-list {
+  margin: 0 0 10px;
+  padding-left: 17px;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.info-list b {
+  color: var(--text);
+}
+
+.link-btn {
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.footnote {
+  margin: 4px 2px 0;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* ---------------- 토스트 ---------------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 12px);
+  max-width: calc(100% - 40px);
+  background: rgba(28, 26, 23, 0.94);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  text-align: center;
+  z-index: 20;
+}
+
+.toast.is-open {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* 아주 좁은 화면(320px) 보정 */
+@media (max-width: 339px) {
+  .app {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .hero-title {
+    font-size: 24px;
+  }
+  .step {
+    font-size: 10.5px;
+    gap: 3px;
+  }
+  .cell-weekday {
+    font-size: 9px;
+  }
+}
+
+/* 움직임 최소화 설정을 존중 */
+@media (prefers-reduced-motion: reduce) {
+  .timer-fill.is-running {
+    animation: none;
+    background: var(--primary);
+  }
+  .toast,
+  .btn,
+  .choice,
+  .pad-btn {
+    transition: none;
+  }
+}

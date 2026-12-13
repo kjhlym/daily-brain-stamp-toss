@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf7f0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+    <title>매일 1분 두뇌 스탬프</title>
+    <meta
+      name="description"
+      content="매일 1분, 숫자 기억·빠른 암산·색깔 함정 3문제로 두뇌를 깨우고 7일 출석 스탬프를 찍는 두뇌 훈련 미니앱입니다."
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div class="hero-top">
+          <span class="tagline">매일 1분</span>
+          <span class="streak" id="streak-pill">🔥 0일 연속</span>
+        </div>
+        <h1 class="hero-title">두뇌 스탬프</h1>
+        <p class="hero-sub" id="today-line">오늘의 두뇌 챌린지 · 3문제</p>
+      </header>
+
+      <!-- 7일 출석 스탬프판 -->
+      <section class="card">
+        <div class="card-head">
+          <h2>최근 7일 출석</h2>
+          <span class="card-meta" id="board-count">0 / 7</span>
+        </div>
+        <div class="board" id="board" aria-label="최근 7일 출석 스탬프판"></div>
+      </section>
+
+      <!-- 오늘의 3단계 챌린지 -->
+      <section class="card play">
+        <div class="steps" id="steps">
+          <div class="step is-active" id="step-1"><span class="step-no">1</span><span class="step-name">숫자 기억</span></div>
+          <div class="step" id="step-2"><span class="step-no">2</span><span class="step-name">빠른 암산</span></div>
+          <div class="step" id="step-3"><span class="step-no">3</span><span class="step-name">색깔 함정</span></div>
+        </div>
+        <div id="stage" class="stage" aria-live="polite"></div>
+      </section>
+
+      <!-- 안내 -->
+      <section class="card info">
+        <h2>이렇게 쓰세요</h2>
+        <ul class="info-list">
+          <li>하루 1분, 3문제만 풀면 오늘 출석 도장이 찍혀요.</li>
+          <li>문제는 날짜마다 새로 바뀌고, 같은 날은 같은 문제예요.</li>
+          <li>7일 중 <b>5일 이상</b> 출석하면 두뇌 습관이 붙습니다.</li>
+          <li>기록은 이 기기에만 저장되고 어디로도 보내지 않아요.</li>
+        </ul>
+        <button type="button" class="link-btn" id="reset-btn">내 기록 지우기</button>
+      </section>
+
+      <p class="footnote">광고는 문제를 다 푼 뒤와 힌트를 쓸 때만 나와요. 광고가 없어도 모든 기능이 동작합니다.</p>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

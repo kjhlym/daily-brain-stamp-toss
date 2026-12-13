@@ -1,0 +1,24 @@
+{
+  "name": "daily-brain-stamp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "매일 1분 두뇌 스탬프 — 앱인토스(Apps in Toss) WebView 미니앱 (SDK 3.x)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build && ait build",
+    "build:web": "vite build",
+    "preview": "vite preview --port 4174",
+    "deploy": "ait deploy",
+    "test": "node scripts/check-game.mjs"
+  },
+  "dependencies": {
+    "@apps-in-toss/web-framework": "^3.13.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
