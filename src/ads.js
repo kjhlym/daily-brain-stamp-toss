@@ -150,11 +150,24 @@ export function createAdManager({
     return result.shown;
   }
 
+  /**
+   * 지금 showInterstitialIfDue() 를 부르면 광고가 실제로 열릴지 미리 확인합니다.
+   * 화면에서 "잠시 후 광고가 표시됩니다" 안내를 먼저 보여 줄지 판단하는 데 씁니다.
+   */
+  function willShowInterstitial(minGapMs = MIN_GAP_MS) {
+    return Boolean(
+      state.ready &&
+        state.supported.interstitial &&
+        state.loaded.interstitial &&
+        Date.now() - state.lastShown.interstitial >= minGapMs,
+    );
+  }
+
   /** 보상형 광고: 끝까지 본 경우(userEarnedReward)에만 true */
   async function showRewarded() {
     const result = await show('rewarded');
     return result.rewarded === true;
   }
 
-  return { init, preload, show, showInterstitialIfDue, showRewarded, state };
+  return { init, preload, show, showInterstitialIfDue, willShowInterstitial, showRewarded, state };
 }

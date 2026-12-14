@@ -431,13 +431,11 @@ async function finishRun() {
   const runId = state.runId;
   state.score = scoreRun(state.right);
 
-  // 3문제를 다 풀었을 때 한 번, 전면 광고(3분 간격 제한).
-  // 광고가 응답하지 않아도 결과 화면은 반드시 뜨도록 8초에서 끊습니다.
-  if (adState.interstitial) {
-    await Promise.race([
-      ads.showInterstitialIfDue(),
-      new Promise((resolve) => setTimeout(resolve, 8000)),
-    ]);
+  // 3문제를 다 푼 뒤, 전면 광고를 띄우기 전에 반드시 안내 화면을 먼저 보여 줍니다.
+  // (반려 사유: 유저가 예상하기 어려운 시점에 광고가 노출됨)
+  // 광고가 실제로 열릴 상황일 때만 안내하고, 안내에서 건너뛰면 바로 결과로 갑니다.
+  if (adState.interstitial && ads.willShowInterstitial()) {
+    await showResultAdNotice();
     if (state.runId !== runId) return;
   }
 
@@ -452,6 +450,54 @@ async function finishRun() {
 
   renderResult();
   renderBoard();
+}
+
+/**
+ * 결과 확인 전 광고 안내 화면.
+ * - 광고가 어떤 버튼으로 열리는지 미리 보여 주고, 유저가 누를 때만 전면 광고를 열어요.
+ * - '광고 없이 결과 보기'로 건너뛸 수 있어서, 광고를 원치 않으면 기다릴 필요가 없습니다.
+ */
+function showResultAdNotice() {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      resolve();
+    };
+
+    stageEl.innerHTML = `
+      <div class="qbox ad-notice-box">
+        <div class="ad-notice-tag">광고 안내</div>
+        <div class="q-label">3문제 완료!</div>
+        <div class="q-main">결과 보기 전에 전면 광고 한 편이 나와요</div>
+        <div class="q-sub">
+          아래 <b>'광고 보고 결과 확인'</b>을 누르면 광고가 열리고, 광고를 닫으면 오늘 결과가 바로 나와요.
+        </div>
+      </div>`;
+
+    const watch = document.createElement('button');
+    watch.type = 'button';
+    watch.className = 'btn btn-primary';
+    watch.textContent = '📺 광고 보고 결과 확인';
+    watch.addEventListener('click', async () => {
+      watch.disabled = true;
+      watch.textContent = '광고 여는 중…';
+      await ads.showInterstitialIfDue();
+      finish();
+    });
+
+    const skip = document.createElement('button');
+    skip.type = 'button';
+    skip.className = 'btn btn-ghost';
+    skip.textContent = '광고 없이 결과 보기';
+    skip.addEventListener('click', () => {
+      if (watch.disabled) return;
+      finish();
+    });
+
+    stageEl.append(watch, skip);
+  });
 }
 
 function renderResult() {

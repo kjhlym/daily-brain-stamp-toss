@@ -672,3 +672,37 @@ div {
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* 광고 안내 화면 (반려 사유 반영: 광고 전 미리 알리기)                */
+/* ------------------------------------------------------------------ */
+.ad-notice-box {
+  position: relative;
+  background: var(--ad-bg);
+  border: 1px solid var(--ad-line);
+}
+.ad-notice-box .q-main {
+  font-size: clamp(17px, 5vw, 21px);
+  line-height: 1.35;
+  color: var(--text);
+}
+.ad-notice-box .q-sub {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.ad-notice-box .q-sub b {
+  color: var(--ad);
+}
+.ad-notice-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--ad);
+  color: var(--ad-bg);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
